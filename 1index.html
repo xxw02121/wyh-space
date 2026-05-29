@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>wyh专属空间</title>
+    
+    <!-- 引入优雅的衬线字体与经典英文字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+    
+    <!-- ==========================================
+       假报错开场动画
+       ========================================== -->
+    <div id="fakeLoaderOverlay">
+        <!-- 星爆粒子容器 -->
+        <div class="starburst-container" id="starburstContainer"></div>
+
+        <div class="loader-terminal" id="loaderTerminal">
+            <div id="loaderLine1" class="loader-text-line text-green"></div>
+            <div class="loader-bar-container" id="loaderBarContainer" style="display:none;">
+                <span>[</span>
+                <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+                <span>]</span>
+                <span id="loaderPercent">0%</span>
+            </div>
+            <div id="loaderLine2" class="loader-text-line text-red" style="display:none;"></div>
+            <div id="loaderLine3" class="loader-text-line text-red" style="display:none;"></div>
+            <div id="loaderLine4" class="loader-text-line text-red" style="display:none;"></div>
+            
+            <button class="verify-btn" id="verifyBtn" onclick="passVerification()">我默念完了</button>
+            
+            <div id="loaderLine5" class="loader-text-line text-green" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- 背景音乐 (把你的 mp3 文件放在同文件夹，命名为 1bgm.mp3) -->
+    <audio id="bgmAudio" loop preload="auto">
+        <source src="1bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 手机视口主容器 -->
+    <div class="mobile-viewport">
+        
+        <!-- 顶部工具栏 -->
+        <div class="top-toolbar">
+            <div class="music-toggle" id="musicToggle" onclick="toggleMusic()" title="背景音乐">🔇</div>
+            <div class="lamp-switch" id="lampSwitch" onclick="toggleTheme()" title="切换空间氛围">💡</div>
+        </div>
+
+        <!-- ==========================================
+           1. 头部区域
+           ========================================== -->
+        <header class="hero">
+            <div class="starry-night" id="starryNight"></div>
+
+            <span class="brand-code">AETHER SPACE</span>
+            
+            <div class="avatar-container" id="avatarBtn">
+                <div class="avatar-content">
+                    <!-- 头像：如果你放了照片，用 img 标签；否则显示字母 -->
+                    <img src="1.jpg" alt="wyh" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Y</span>';">
+                </div>
+            </div>
+
+            <h1 class="header-title">FOR WYH</h1>
+            <p class="header-desc">— 祝 wyh 六一儿童节快乐 —</p>
+        </header>
+
+        <!-- ==========================================
+           2. 恋爱天数计数器
+           ========================================== -->
+        <section class="card fade-in-section" id="sec-counter">
+            <span class="card-label">TOGETHER</span>
+            <h2 class="card-title">💫 我们在一起已经</h2>
+            <div class="counter-section">
+                <div class="counter-grid">
+                    <div class="counter-box">
+                        <div class="counter-number" id="dayCount">0</div>
+                        <div class="counter-unit">天</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="hourCount">0</div>
+                        <div class="counter-unit">小时</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="minCount">0</div>
+                        <div class="counter-unit">分钟</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="secCount">0</div>
+                        <div class="counter-unit">秒</div>
+                    </div>
+                </div>
+                <div class="counter-sub">从 2026.04.07 第一次牵手开始计时 ⏱️</div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           3. 寄语卡片
+           ========================================== -->
+        <section class="card fade-in-section" id="sec-letter">
+            <span class="card-label">LETTER</span>
+            <h2 class="card-title">✨ 致我的"终身小朋友"</h2>
+            <div class="letter-body">
+                <p style="margin-bottom: 12px;">小朋友，六一快乐！🎈</p>
+                <p style="margin-bottom: 12px;">今天是可以理直气壮吃糖和收礼物的日子，所以就算平时再怎么装大人，今天在我这里也必须当回小朋友。</p>
+                <p>以后的每一个六一我都会陪你过，我的怀抱永远是你的专属游乐园。🎡</p>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           4. 百科词条卡片
+           ========================================== -->
+        <section class="card fade-in-section" id="sec-wiki">
+            <span class="card-label">WIKIPEDIA</span>
+            <h2 class="card-title">🔍 wyh-Pedia | wyh百科</h2>
+            <p class="wiki-intro">这里收录了关于你的"重要数据与习性特征"。点击条目可以查看隐藏注解与细节噢！</p>
+            
+            <div class="wiki-grid">
+                
+                <!-- 农历生日纪念 -->
+                <div class="wiki-row" onclick="openWikiDetail(event, '🎂', '农历生日纪念', '<b>下一次生日</b>: 2027年5月2日 (农历三月廿六)<br><br>wyh 唯一的生日就是农历三月廿六。由于2026年的农历生日（5月12日）已经过去啦，我们将目光锁定在<b>2027年5月2日</b>。这是属于她的专属节日，xxw 已经提前记好日程啦，到时候一定会买好超级美味的生日蛋糕陪她好好庆祝！')">
+                    <span class="wiki-key">🎂 生日纪念</span>
+                    <span class="wiki-value">2027.5.2 (农历三月廿六)</span>
+                </div>
+
+                <!-- 起床气 -->
+                <div class="wiki-row" onclick="openWikiDetail(event, '🛌', '关于下午4点前醒来的起床气', '<b>触发条件</b>: 下午 16:00 前被吵醒或强制叫醒。<br><b>表现特征</b>: 带有强烈的「起床气魔法护盾」，可能会发出哼哼唧唧的抗议。<br><br>危险警报！xxw已在生存代码中写入该守则：在此时间段内，必须轻手轻脚，若不得不叫醒，需提前准备好温水或牛奶以防受到魔法攻击。')">
+                    <span class="wiki-key">🛌 起床气警戒线</span>
+                    <span class="wiki-value">16:00前不叫她 💤</span>
+                </div>
+
+                <!-- 观剧习惯 -->
+                <div class="wiki-row" onclick="openWikiDetail(event, '🎬', '专注观剧法案', '<b>观剧态度</b>: 追剧从来不开弹幕。<br><br>这反映出 wyh 高度的专注力与理性的审美。拒绝无关网友的剧透与情绪废话，只享受纯粹的剧情和艺术。顺便说一句，你追剧时托腮认真看屏幕的样子，很好看。')">
+                    <span class="wiki-key">🎬 追剧习惯</span>
+                    <span class="wiki-value">弹幕关闭状态 🚫</span>
+                </div>
+
+                <!-- 禁忌红线 -->
+                <div class="wiki-row" onclick="openWikiDetail(event, '⚡', '禁忌词汇红线警告', '<b>禁忌台词</b>: &quot;你自己看着办&quot;。<br><br>【最高级别警告】这是一句极其冰冷且缺乏责任感的话，已被 xxw 从个人字典里永久抠除。任何时候，xxw 都必须拿出具体的方案供你选择，或者直接安排得妥妥帖帖，绝不让你费脑纠结！')">
+                    <span class="wiki-key">⚡ 禁忌红线词</span>
+                    <span class="wiki-value">严禁说"你自己看着办"</span>
+                </div>
+
+                <!-- 气血大胜利 -->
+                <div class="wiki-row" onclick="openWikiDetail(event, '🩺', '气血健康大胜利', '<b>身体特征</b>: 曾有血红蛋白偏低历史 ➡️ 现已恢复至健康满格状态！✨<br><br>恭喜 wyh 小朋友！通过调理，身体指标已重返巅峰。虽然现在已经完全康复了，但 xxw 的爱心监督机制永不下线。红枣茶、牛肉和各类补给依然享有最高备货优先级，绝不给气血下滑任何可乘之机！')">
+                    <span class="wiki-key">🩺 气血战役大胜利</span>
+                    <span class="wiki-value" style="color: var(--accent-gold); font-weight: 600;">指标已恢复正常 ✨</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+           5. 【新增】wyh使用说明书（翻页手册）
+           ========================================== -->
+        <section class="card fade-in-section" id="sec-manual">
+            <span class="card-label">MANUAL</span>
+            <h2 class="card-title">📖 wyh使用说明书 <span class="cute-icon">🧸</span></h2>
+            <p class="wiki-intro">请认真阅读本使用说明书，严格按照说明操作，违者后果自负。</p>
+            
+            <div class="manual-book">
+                <!-- 第1页 -->
+                <div class="manual-page active" data-page="0">
+                    <div class="manual-page-num">PAGE 01 / 05</div>
+                    <div class="manual-page-title">🌡️ 温度调控系统</div>
+                    <div class="manual-page-body">
+                        本产品属于<b>发热体质</b>，自带小火炉属性。<br>
+                        平时非常容易流汗，冬天是个行走的暖宝宝，夏天则必须有空调续命。<br><br>
+                        <span class="manual-tag">小火炉</span>
+                        <span class="manual-tag">怕热体质</span>
+                        <span class="manual-tag">空调续命</span>
+                    </div>
+                </div>
+                <!-- 第2页 -->
+                <div class="manual-page" data-page="1">
+                    <div class="manual-page-num">PAGE 02 / 05</div>
+                    <div class="manual-page-title">🍲 饮食偏好参数</div>
+                    <div class="manual-page-body">
+                        <b>特别喜爱</b>：火锅（超级无敌爱吃！）<br>
+                        <b>颜色情结</b>：对黄色有着近乎执念的喜爱，任何黄色的东西都能轻松吸引她。<br>
+                        <b>禁忌食材</b>：豆芽 / 菇类 / 木耳，请在火锅时严格筛除。<br><br>
+                        <span class="manual-tag">火锅第一名</span>
+                        <span class="manual-tag">黄色控</span>
+                        <span class="manual-tag">反豆芽联盟</span>
+                    </div>
+                </div>
+                <!-- 第3页 -->
+                <div class="manual-page" data-page="2">
+                    <div class="manual-page-num">PAGE 03 / 05</div>
+                    <div class="manual-page-title">🕐 作息系统规范</div>
+                    <div class="manual-page-body">
+                        本产品的作息系统与常规人类存在代差：<br>
+                        <b>睡眠特征</b>：只要不叫她，可以极其稳定地一觉睡到中午12点以后。<br>
+                        <b>处理方案</b>：强行唤醒可能会有起床气，安静等待系统自然开机即可。<br><br>
+                        <span class="manual-tag">稳定睡到中午</span>
+                        <span class="manual-tag">自然苏醒优先</span>
+                        <span class="manual-tag">禁止强行开机</span>
+                    </div>
+                </div>
+                <!-- 第4页 -->
+                <div class="manual-page" data-page="3">
+                    <div class="manual-page-num">PAGE 04 / 05</div>
+                    <div class="manual-page-title">🐛 bug触发清单</div>
+                    <div class="manual-page-body">
+                        本产品遇到以下情况时会触发紧急bug：<br>
+                        <b>怕虫子</b>：任何虫子出现都将触发「尖叫+后退三步」协议。<br>
+                        <b>处理方案</b>：xxw必须第一时间冲到前方，担任人形防虫盾牌。<br><br>
+                        <span class="manual-tag">虫子恐惧症</span>
+                        <span class="manual-tag">男朋友速来</span>
+                        <span class="manual-tag">英雄救美时刻</span>
+                    </div>
+                </div>
+                <!-- 第5页 -->
+                <div class="manual-page" data-page="4">
+                    <div class="manual-page-num">PAGE 05 / 05</div>
+                    <div class="manual-page-title">💛 核心运行守则</div>
+                    <div class="manual-page-body">
+                        请注意，以上仅为基本使用指南。<br>
+                        本产品的真正使用秘诀只有一条：<br><br>
+                        <b style="color: var(--accent-gold); font-size: 14px;">"用心对她好，其他的她都能感受到。"</b><br><br>
+                        <span class="manual-tag">用心</span>
+                        <span class="manual-tag">耐心</span>
+                        <span class="manual-tag">永远站在她这边</span>
+                    </div>
+                </div>
+
+                <div class="manual-nav">
+                    <button class="manual-nav-btn" id="manualPrev" onclick="turnManualPage(-1)" disabled>← PREV</button>
+                    <div class="manual-dots" id="manualDots"></div>
+                    <button class="manual-nav-btn" id="manualNext" onclick="turnManualPage(1)">NEXT →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           6. 儿童节限定盲盒卡牌
+           ========================================== -->
+        <section class="card fade-in-section" id="sec-lottery">
+            <span class="card-label">LOTTERY</span>
+            <h2 class="card-title">🎁 儿童节限定盲盒卡牌</h2>
+            <p class="lottery-intro">桌面上放着三张未开封的特权卡。凭直觉挑选一张翻开吧！</p>
+            <div class="gacha-rates">
+                <span class="rate-badge rate-ur">🧸 特等奖 (5%)</span>
+                <span class="rate-badge rate-ssr">🎞️ 一等奖 (15%)</span>
+                <span class="rate-badge rate-sr">💌 二等奖 (30%)</span>
+                <span class="rate-badge rate-r">☕ 三等奖 (50%)</span>
+            </div>
+            
+            <div class="card-deck">
+                <!-- 卡牌 1 -->
+                <div class="card-slot">
+                    <div class="flip-card" id="card0" onclick="drawCard(0)">
+                        <div class="card-face card-back">
+                            <div class="card-back-pattern">?</div>
+                            <div class="card-back-text">AETHER</div>
+                        </div>
+                        <div class="card-face card-front">
+                            <div class="card-front-icon" id="frontIcon0">🎁</div>
+                            <div class="card-front-title" id="frontTitle0">加载中</div>
+                            <div class="card-front-claim">点击查阅</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡牌 2 -->
+                <div class="card-slot">
+                    <div class="flip-card" id="card1" onclick="drawCard(1)">
+                        <div class="card-face card-back">
+                            <div class="card-back-pattern">?</div>
+                            <div class="card-back-text">AETHER</div>
+                        </div>
+                        <div class="card-face card-front">
+                            <div class="card-front-icon" id="frontIcon1">🎁</div>
+                            <div class="card-front-title" id="frontTitle1">加载中</div>
+                            <div class="card-front-claim">点击查阅</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡牌 3 -->
+                <div class="card-slot">
+                    <div class="flip-card" id="card2" onclick="drawCard(2)">
+                        <div class="card-face card-back">
+                            <div class="card-back-pattern">?</div>
+                            <div class="card-back-text">AETHER</div>
+                        </div>
+                        <div class="card-face card-front">
+                            <div class="card-front-icon" id="frontIcon2">🎁</div>
+                            <div class="card-front-title" id="frontTitle2">加载中</div>
+                            <div class="card-front-claim">点击查阅</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lottery-btn-wrap">
+                <button class="reshuffle-btn" onclick="reshuffleCards()">重新封入（再抽一次） RESET & ROLL</button>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+           7. 平行宇宙档案馆（替换原时间轴）
+           ========================================== -->
+        <section class="card fade-in-section" id="sec-universe">
+            <span class="card-label">PARALLEL UNIVERSE</span>
+            <h2 class="card-title">🪐 平行宇宙档案馆</h2>
+            <p class="wiki-intro" style="text-align: center;">如果我们在不同的宇宙相遇，故事会怎么开始？<br>← 左右滑动查看不同宇宙 →</p>
+
+            <div class="universe-scroll-wrapper">
+                <div class="universe-scroll" id="universeScroll">
+
+                    <!-- 宇宙 #0407 -->
+                    <div class="universe-card">
+                        <div class="universe-id">UNIVERSE #0407</div>
+                        <div class="universe-name">🪐 秋千与引力</div>
+                        <div class="universe-story">
+                            在这个宇宙里，钵池山公园有一架很大的秋千。<br><br>
+                            两个人挤在同一个座位上，荡到最高点的时候，风把笑声吹散在整片天空里。那个下午的阳光、树影、和荡到一半偷偷看她的侧脸，都被刻进了公园的年轮。<br><br>
+                            后来沿着湖边散步，他鼓起了这辈子最大的勇气——伸出手，握住了她的。<br><br>
+                            她没有挣开。
+                        </div>
+                        <hr class="universe-divider">
+                        <div class="universe-truth">
+                            心跳漏了半拍的这一天，我们的手第一次碰在一起，然后紧紧握住。<br>
+                            这不仅是一次体温的传递，更是我们故事正式开始的起点。
+                        </div>
+                    </div>
+
+                    <!-- 宇宙 #0504 -->
+                    <div class="universe-card">
+                        <div class="universe-id">UNIVERSE #0504</div>
+                        <div class="universe-name">🪐 味觉争议</div>
+                        <div class="universe-story">
+                            在这个宇宙里，她跨越了一座城市来到南通。<br><br>
+                            见面后第一件事，是去吃了锅里盐。她一边吃一边非常认真地皱起眉头，发表了一条官方声明：「南通的菜不好吃。」<br><br>
+                            他没有反驳。他只是默默记住了这句话，然后开始研究一切能让她满意的食物清单——火锅、零食、和未来某一天他亲手做的菜。<br><br>
+                            关于南通的菜到底好不好吃，至今悬而未决。
+                        </div>
+                        <hr class="universe-divider">
+                        <div class="universe-truth">
+                            但是，你愿意跑来南通找我，这件事本身就让我心里暖暖的。<br>
+                            那天的每一个瞬间我都记得。
+                        </div>
+                    </div>
+
+                    <!-- 宇宙 #0601 -->
+                    <div class="universe-card">
+                        <div class="universe-id">UNIVERSE #0601</div>
+                        <div class="universe-name">🪐 三千行代码</div>
+                        <div class="universe-story">
+                            在这个宇宙里，有个人对着屏幕写了三千行代码。<br><br>
+                            他不会写诗，不会画画，也不会弹钢琴（虽然他在网页里放了一架）。他只会用 if、else 和一堆花括号，笨拙地把星星、音乐、盲盒和秋千都装进一个小小的网页里。<br><br>
+                            写的时候满脑子只想一件事——儿童节应该有人宠着，她值得被当成全世界最珍贵的小朋友。<br><br>
+                            他一直在想象：她打开这个网页时，会是什么表情？
+                        </div>
+                        <hr class="universe-divider">
+                        <div class="universe-truth">
+                            你正在看的这个小网页，就是我偷偷为你准备的儿童节礼物。<br>
+                            每一行代码、每一个小彩蛋，都藏着我想对你说的话。希望你喜欢。
+                        </div>
+                    </div>
+
+                    <!-- 宇宙 #FUTURE -->
+                    <div class="universe-card">
+                        <div class="universe-id">UNIVERSE #FUTURE</div>
+                        <div class="universe-name">🪐 往后的每一个明天</div>
+                        <div class="universe-story">
+                            在这个宇宙里，故事才刚刚开始。<br><br>
+                            他们还没有一起看过海，还没有一起淋过同一场雨，还没有在深夜的便利店里为了最后一个关东煮而石头剪刀布。<br><br>
+                            很多第一次还没有发生。<br>
+                            但每一个「还没有」，都是他最期待的「总有一天」。
+                        </div>
+                        <hr class="universe-divider">
+                        <div class="universe-truth">
+                            虽然我们在一起不久，还没有一起去过很多地方。<br>
+                            但未来的日子还很长，我想牵着你的手，陪你探索所有好吃的、好玩的，把我们的小世界一点点填满。
+                        </div>
+                    </div>
+
+                    <!-- 宇宙 #∞ -->
+                    <div class="universe-card">
+                        <div class="universe-id">UNIVERSE #∞</div>
+                        <div class="universe-name">🪐 当前宇宙</div>
+                        <div class="universe-story">
+                            在这个宇宙里——也就是现在这个——<br><br>
+                            以上所有故事都是真的。<br><br>
+                            秋千是真的，牵手是真的，<br>
+                            吐槽南通的菜不好吃是真的，<br>
+                            深夜对着屏幕傻笑着写代码也是真的。
+                        </div>
+                        <hr class="universe-divider">
+                        <div class="universe-truth">
+                            无论哪个宇宙的起点，终点都只有一个：<br>
+                            <b>我想和你在一起。</b>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="universe-dots" id="universeDots"></div>
+                <div class="swipe-hint">← 滑动探索更多宇宙 →</div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           8. 【新增】默契大考验 · 你有多了解wyh？
+           ========================================== -->
+        <section class="card fade-in-section" id="sec-quiz">
+            <span class="card-label">QUIZ</span>
+            <h2 class="card-title">🧠 默契大考验 <span class="cute-icon">🎮</span></h2>
+            <p class="wiki-intro" style="text-align: center;">请听题！来看看你平时对我到底有多了解吧～</p>
+
+            <div class="quiz-progress" id="quizProgress"></div>
+
+            <div id="quizContainer">
+                <!-- 动态生成 -->
+            </div>
+
+            <div style="text-align: center;">
+                <button class="quiz-nav-btn" id="quizNextBtn" onclick="nextQuizQuestion()">NEXT QUESTION →</button>
+            </div>
+
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <!-- ==========================================================
+           8.5 记忆拼图入口
+           ========================================== -->
+        <section class="card fade-in-section" id="sec-puzzle" style="text-align: center;">
+            <span class="card-label">MEMORY PUZZLE</span>
+            <h2 class="card-title">🧩 记忆碎片 · 拼图挑战</h2>
+            <p class="wiki-intro">一张关于我们的照片被打碎成了 9 块碎片。<br>来试试能不能把它拼回来吧！</p>
+            <button class="piano-enter-btn" onclick="openPuzzle()" style="margin-top: 5px;">开始挑战 →</button>
+        </section>
+
+        <!-- ==========================================
+           9. 一小段情话
+           ========================================== -->
+        <section class="card fade-in-section">
+            <span class="card-label">WHISPER</span>
+            <div class="letter-body" style="text-align: center; font-style: italic; font-size: 13.5px; color: var(--text-muted);">
+                "喜欢你没什么特别的理由，就是一种感觉。第一次见你就觉得很熟悉，好像等了你很久。"
+            </div>
+        </section>
+
+        <!-- ==========================================
+           10.【新增】许愿星瓶
+           ========================================== -->
+        <section class="card fade-in-section" id="sec-wish">
+            <span class="card-label">WISH BOTTLE</span>
+            <h2 class="card-title">🌟 许愿星瓶</h2>
+            <p class="wiki-intro" style="text-align: center;">把你的小心愿写下来，投进星瓶里。总有一天我会帮你一一实现。</p>
+
+            <div class="wish-bottle">
+                <div class="bottle-display" id="bottleDisplay">
+                    <div class="bottle-cap"></div>
+                    <!-- 星星会动态添加 -->
+                </div>
+                <div class="wish-count" id="wishCount">WISHES: 0</div>
+
+                <div class="wish-input-wrap">
+                    <input type="text" class="wish-input" id="wishInput" placeholder="写下你的小心愿..." maxlength="50">
+                    <button class="wish-submit" onclick="addWish()">⭐</button>
+                </div>
+
+                <button class="wish-toggle" id="wishToggleBtn" onclick="toggleWishList()" style="display:none;">查看所有心愿 ▾</button>
+
+                <div class="wish-list" id="wishList"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           11.5. 进入线上琴房 (Piano Room Entry)
+           ========================================== -->
+        <section class="card fade-in-section" id="sec-piano" style="text-align:center;">
+            <span class="card-label">PIANO ROOM</span>
+            <h2 class="card-title">🎹 专属线上琴房</h2>
+            <p class="wiki-intro">听说你是钢琴十级大师？<br>点击下方进入你的专属琴房，<br>在这里为 xxw 弹一首吧。</p>
+            <button class="piano-enter-btn" onclick="enterPianoRoom()">进入琴房 →</button>
+        </section>
+
+        <!-- ==========================================
+           12. 隐藏彩蛋区
+           ========================================== -->
+        <div class="footer-action">
+            <button class="secret-trigger" onclick="toggleSecret()">OPEN SECRET ARCHIVE</button>
+            
+            <div class="secret-panel" id="secretPanel">
+                <div class="secret-icon">🪐</div>
+                <p class="secret-text">
+                    隐藏档案解锁成功：<br><br>
+                    你说过对我"甘之如饴"。<br>
+                    这四个字我一直记着，大概也会记很久很久。<br><br>
+                    能被你这样喜欢，我真的很幸运。
+                </p>
+                <div class="secret-gallery">
+                    <span class="secret-badge">LOVER</span>
+                    <span class="secret-badge">BEST FRIEND</span>
+                    <span class="secret-badge">SOULMATE</span>
+                    <span class="secret-badge">MY WORLD</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           12. 页脚
+           ========================================== -->
+        <footer class="footer-note">
+            <p>© 2026 FOR WYH | ALL RIGHTS RESERVED.</p>
+            <p style="margin-top: 5px; opacity: 0.5;">MADE WITH ♥ BY XXW</p>
+        </footer>
+
+    </div>
+
+    <!-- 星轨漂浮照片 -->
+    <div class="memory-orbit" id="memoryOrbit">
+        <div class="orbit-photo"><img src="2.jpg" alt="memory"></div>
+        <div class="orbit-photo"><img src="3.jpg" alt="memory"></div>
+        <div class="orbit-photo"><img src="4.jpg" alt="memory"></div>
+        <div class="orbit-photo"><img src="6.jpg" alt="memory"></div>
+    </div>
+
+    <!-- 土星悬浮导航球 -->
+    <div class="saturn-backdrop" id="saturnBackdrop" onclick="toggleSaturnMenu()"></div>
+    <div class="saturn-nav" id="saturnNav">
+        <div class="saturn-menu" id="saturnMenu">
+            <div class="saturn-menu-row" onclick="saturnGo('sec-wiki')"><span class="saturn-menu-label">百科词条</span><div class="saturn-menu-icon">🔍</div></div>
+            <div class="saturn-menu-row" onclick="saturnGo('sec-universe')"><span class="saturn-menu-label">平行宇宙</span><div class="saturn-menu-icon">🪐</div></div>
+            <div class="saturn-menu-row" onclick="saturnGo('sec-lottery')"><span class="saturn-menu-label">盲盒卡牌</span><div class="saturn-menu-icon">🎁</div></div>
+            <div class="saturn-menu-row" onclick="saturnGo('sec-puzzle')"><span class="saturn-menu-label">记忆拼图</span><div class="saturn-menu-icon">🧩</div></div>
+            <div class="saturn-menu-row" onclick="saturnGo('sec-quiz')"><span class="saturn-menu-label">默契问答</span><div class="saturn-menu-icon">🧠</div></div>
+            <div class="saturn-menu-row" onclick="saturnGo('sec-wish')"><span class="saturn-menu-label">许愿星瓶</span><div class="saturn-menu-icon">🌟</div></div>
+            <div class="saturn-menu-row" onclick="saturnGo('sec-piano')"><span class="saturn-menu-label">专属琴房</span><div class="saturn-menu-icon">🎹</div></div>
+        </div>
+        <div class="saturn-ball" onclick="toggleSaturnMenu()">
+            <div class="saturn-ring-deco"></div>
+            🪐
+        </div>
+    </div>
+
+    <!-- 记忆拼图全屏遮罩 -->
+    <div class="puzzle-overlay" id="puzzleOverlay">
+        <div class="puzzle-header">
+            <h3>🧩 记忆碎片</h3>
+            <div class="puzzle-stats" id="puzzleStats">MOVES: 0 · TIME: 0s</div>
+        </div>
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+        <div class="puzzle-img-reveal" id="puzzleReveal"><img src="5.jpg" alt="完成"></div>
+        <div class="puzzle-complete-msg" id="puzzleMsg">
+            <p>🎉 wyh 小朋友真棒！<br>成功拼出了拼图！</p>
+            <div class="sub" id="puzzleFinalStats"></div>
+        </div>
+        <button class="puzzle-back-btn" onclick="closePuzzle()">← 返回</button>
+    </div>
+
+    <!-- ==========================================
+       抽屉式弹窗
+       ========================================== -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeSheetOutside(event)">
+        <div class="drawer-sheet" id="drawerSheet">
+            <div class="drawer-icon-box" id="drawerIcon">✨</div>
+            <h3 class="drawer-title" id="drawerTitle">特权认证</h3>
+            <p class="drawer-body" id="drawerText">详细信息</p>
+            <button class="drawer-close-btn" onclick="closeSheet()">CLOSE</button>
+        </div>
+    </div>
+
+    <!-- 保底特赦抽屉 -->
+    <div class="drawer-overlay" id="pityOverlay" onclick="closePityOutside(event)">
+        <div class="drawer-sheet" id="pitySheet">
+            <div class="pity-scan-stage" id="pityScanStage">
+                <div class="pity-radar">
+                    <div class="pity-radar-ring"></div>
+                    <div class="pity-radar-ring delay"></div>
+                    <div class="pity-radar-core">🎴</div>
+                </div>
+                <div class="pity-log" id="pityLog"></div>
+            </div>
+
+            <div class="pity-final-stage" id="pityFinalStage" style="display:none;">
+                <div class="drawer-icon-box pity-icon-pop">🎀</div>
+                <h3 class="drawer-title">隐藏特赦机制 · 已激活</h3>
+                <p class="drawer-body" style="text-align: center;">
+                    检测到本轮卡池没有出大奖。<br><br>
+                    你愿意用一个<b style="color: var(--accent-gold);">超级主动的亲亲</b>，<br>来换取一次「必出大奖」的重抽机会吗？
+                </p>
+                <div class="pity-btn-group">
+                    <button class="drawer-close-btn pity-btn-no" onclick="closePity(false)">下次再说</button>
+                    <button class="drawer-close-btn pity-btn-yes" onclick="closePity(true)">我愿意 💋</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 琴房门转场 -->
+    <div class="piano-door-transition" id="pianoDoor">
+        <div style="font-size: 40px; margin-bottom: 20px; animation: avatarFloat 2s infinite ease-in-out;">🎹</div>
+        <div>正在推开琴房大门...</div>
+    </div>
+
+    <!-- ==========================================
+       全屏线上琴房 (Fullscreen Piano Room)
+       ========================================== -->
+    <div class="piano-room-overlay" id="pianoRoom">
+        <div class="piano-room-ambient" id="pianoRoomAmbient"></div>
+        <div class="piano-room-header">
+            <button class="piano-room-back" onclick="exitPianoRoom()">← 返回</button>
+            <span class="piano-room-engraving">wyh & xxw</span>
+        </div>
+        <div class="piano-room-body">
+            <div class="piano-room-emoji">🎹</div>
+            <div class="piano-room-subtitle">在这里为 xxw 弹一首吧<br>按住琴键会自然延音，也可以录下来生成回放码</div>
+            <div class="piano-room-controls">
+                <button class="piano-btn" id="recordBtn" onclick="toggleRecord()">🔴 录制</button>
+                <button class="piano-btn" id="playMyBtn" onclick="playCurrentRecord()" style="display:none;">▶️ 试听</button>
+                <button class="piano-btn" id="shareBtn" onclick="generatePianoCode()" style="display:none;">💌 生成回放码</button>
+                <button class="piano-btn" onclick="loadPianoCode()">🎧 聆听回放</button>
+                <button class="piano-btn" id="castleGuideBtn" onclick="toggleCastleGuide()">✨ 跟弹高亮</button>
+            </div>
+            <div class="piano-score-panel" id="castleScorePanel">
+                <div class="piano-score-title">天空之城 · 主歌B简谱（1=F）</div>
+                <div class="piano-score-lines" id="castleScoreLines"></div>
+            </div>
+            <div class="piano-room-hint">💡 琴键已按 1=F 标好，照着上面的主歌B简谱弹就行</div>
+            <div style="display:none;">Piano samples: Open-Web-Piano, MIT-style upstream notice included.</div>
+        </div>
+        <div class="piano-room-keyboard-area">
+            <div class="piano-room-keyboard" id="pianoRoomKeysUpper"></div>
+            <div class="piano-room-keyboard" id="pianoRoomKeysLower"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+       核心交互逻辑 JavaScript
+       ========================================== -->
+    <script src="js/main.js"></script>
+</body>
+</html>
